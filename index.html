@@ -4,23 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>💎 Jewel Case Simulator ULTRA</title>
-
-    <!-- PWA: Manifest -->
-    <link rel="manifest" href="manifest.json">
-
-    <!-- PWA: iOS / Safari support -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Case Sim">
-
-    <!-- PWA: Theme color for browser chrome -->
-    <meta name="theme-color" content="#00f2ff">
-
-    <!-- PWA: General mobile app meta -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Case Simulator">
-    <meta name="description" content="Open cases, collect rare items, mine diamonds!">
-
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Exo+2:wght@900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -461,26 +444,28 @@
 
 <script>
 // --- FULL ITEM DATABASE (19 items) ---
+// Sell price = Math.floor(item.p * 0.75)
+// Every item's sell price is >= the cost of EVERY case that can drop it.
 const ITEMS = {
-    "Rusty Nail":   {r:"Common",    e:"🔩",  p:35},
-    "Old Boot":     {r:"Common",    e:"🥾",  p:50},
-    "Sharp Stone":  {r:"Common",    e:"🪨",  p:65},
-    "Iron Sword":   {r:"Rare",      e:"⚔️",  p:420},
-    "Steel Shield": {r:"Rare",      e:"🛡️",  p:480},
-    "Hunter Bow":   {r:"Rare",      e:"🏹",  p:550},
-    "Magic Wand":   {r:"Epic",      e:"🪄",  p:2800},
-    "Sea Trident":  {r:"Epic",      e:"🔱",  p:3200},
-    "Heavy Axe":    {r:"Epic",      e:"🪓",  p:3800},
-    "Royal Crown":  {r:"Legendary", e:"👑",  p:22000},
-    "Ancient Key":  {r:"Legendary", e:"🔑",  p:28000},
-    "Fire Phoenix": {r:"Mythic",    e:"🐦‍🔥", p:280000},
-    "Void Dragon":  {r:"Mythic",    e:"🐉",  p:550000},
-    "Singularity":  {r:"Exotic",    e:"🕳️",  p:2200000},
-    "Nebula Core":  {r:"Exotic",    e:"🌀",  p:3800000},
-    "Divine Wings": {r:"Divine",    e:"🪽",  p:15000000},
-    "Holy Grail":   {r:"Divine",    e:"⚱️",  p:35000000},
-    "Infinity Eye": {r:"Zenith",    e:"👁️",  p:100000000},
-    "God Scepter":  {r:"Zenith",    e:"🔱",  p:200000000}
+    "Rusty Nail":   {r:"Common",    e:"🔩",  p:140},       // sell: 105    (WOODEN: 100)
+    "Old Boot":     {r:"Common",    e:"🥾",  p:160},       // sell: 120    (WOODEN: 100)
+    "Sharp Stone":  {r:"Common",    e:"🪨",  p:180},       // sell: 135    (WOODEN: 100)
+    "Iron Sword":   {r:"Rare",      e:"⚔️",  p:700},       // sell: 525    (WOODEN: 100, IRON: 500)
+    "Steel Shield": {r:"Rare",      e:"🛡️",  p:1400},      // sell: 1,050  (IRON: 500, STEEL: 1,000)
+    "Hunter Bow":   {r:"Rare",      e:"🏹",  p:1600},      // sell: 1,200  (IRON: 500, STEEL: 1,000)
+    "Magic Wand":   {r:"Epic",      e:"🪄",  p:7000},      // sell: 5,250  (STEEL: 1,000, EMERALD: 5,000)
+    "Sea Trident":  {r:"Epic",      e:"🔱",  p:14000},     // sell: 10,500 (EMERALD: 5,000, SILVER: 10,000)
+    "Heavy Axe":    {r:"Epic",      e:"🪓",  p:16000},     // sell: 12,000 (EMERALD: 5,000, SILVER: 10,000)
+    "Royal Crown":  {r:"Legendary", e:"👑",  p:34000},     // sell: 25,500 (SILVER: 10,000, GOLDEN: 25,000)
+    "Ancient Key":  {r:"Legendary", e:"🔑",  p:40000},     // sell: 30,000 (GOLDEN: 25,000)
+    "Fire Phoenix": {r:"Mythic",    e:"🐦‍🔥", p:70000},     // sell: 52,500 (GOLDEN: 25,000, VOID: 50,000)
+    "Void Dragon":  {r:"Mythic",    e:"🐉",  p:140000},    // sell: 105,000(VOID: 50,000, COSMIC: 100,000)
+    "Singularity":  {r:"Exotic",    e:"🕳️",  p:160000},    // sell: 120,000(VOID: 50,000, COSMIC: 100,000)
+    "Nebula Core":  {r:"Exotic",    e:"🌀",  p:200000},    // sell: 150,000(COSMIC: 100,000, DIVINE: 150,000)
+    "Divine Wings": {r:"Divine",    e:"🪽",  p:240000},    // sell: 180,000(DIVINE: 150,000)
+    "Holy Grail":   {r:"Divine",    e:"⚱️",  p:340000},    // sell: 255,000(DIVINE: 150,000, OMEGA: 250,000)
+    "Infinity Eye": {r:"Zenith",    e:"👁️",  p:400000},    // sell: 300,000(OMEGA: 250,000)
+    "God Scepter":  {r:"Zenith",    e:"🔱",  p:500000}     // sell: 375,000(OMEGA: 250,000)
 };
 
 // --- CASES DATABASE (10 cases) ---
@@ -583,7 +568,7 @@ function upgradePickaxe() {
 // -------------------------------------------------------
 function hireAutoMiner() {
     if (autoMiner) return;
-    if (money < AUTO_MINER_COST) return alert("Za mało diamentów!");
+    if (money < AUTO_MINER_COST) return alert("Not enough diamonds!");
     money -= AUTO_MINER_COST;
     autoMiner = true;
     update();
@@ -616,7 +601,7 @@ function updateMinerTicker() {
 // BUY / OPEN
 // -------------------------------------------------------
 function buy(c) {
-    if (money < c.cost) return alert("Za mało diamentów!");
+    if (money < c.cost) return alert("Not enough diamonds!");
     money -= c.cost;
 
     const dropName = weightedDrop(c.drops);
@@ -876,72 +861,6 @@ function load() {
 }
 
 window.onload = init;
-
-// ── PWA: Service Worker Registration ──────────────────────
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-            .then(reg => console.log('[PWA] Service Worker registered:', reg.scope))
-            .catch(err => console.warn('[PWA] Service Worker registration failed:', err));
-    });
-}
-
-// ── PWA: Install prompt (Android "Add to Home Screen") ────
-let deferredInstallPrompt = null;
-
-window.addEventListener('beforeinstallprompt', e => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-
-    // Show a subtle install banner after 3 seconds
-    setTimeout(() => {
-        if (!deferredInstallPrompt) return;
-        const banner = document.createElement('div');
-        banner.id = 'pwa-install-banner';
-        banner.innerHTML = `
-            <span>📲 Install Case Simulator as an app!</span>
-            <button id="pwa-install-btn">Install</button>
-            <button id="pwa-dismiss-btn">✕</button>
-        `;
-        banner.style.cssText = `
-            position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
-            background:rgba(0,242,255,0.12); backdrop-filter:blur(14px);
-            border:1px solid rgba(0,242,255,0.4); border-radius:16px;
-            padding:14px 20px; display:flex; align-items:center; gap:12px;
-            z-index:9999; font-family:'Rajdhani',sans-serif; font-size:15px;
-            font-weight:700; color:#fff; white-space:nowrap;
-            box-shadow:0 0 30px rgba(0,242,255,0.2);
-        `;
-        document.body.appendChild(banner);
-
-        document.getElementById('pwa-install-btn').style.cssText = `
-            background:linear-gradient(45deg,#00c3ff,#00f2ff); border:none;
-            padding:8px 18px; border-radius:10px; color:#000; font-weight:800;
-            font-family:'Rajdhani',sans-serif; font-size:14px; cursor:pointer;
-        `;
-        document.getElementById('pwa-dismiss-btn').style.cssText = `
-            background:transparent; border:none; color:rgba(255,255,255,0.5);
-            font-size:18px; cursor:pointer; padding:4px 6px; line-height:1;
-        `;
-
-        document.getElementById('pwa-install-btn').onclick = async () => {
-            if (!deferredInstallPrompt) return;
-            deferredInstallPrompt.prompt();
-            const { outcome } = await deferredInstallPrompt.userChoice;
-            console.log('[PWA] Install outcome:', outcome);
-            deferredInstallPrompt = null;
-            banner.remove();
-        };
-        document.getElementById('pwa-dismiss-btn').onclick = () => banner.remove();
-    }, 3000);
-});
-
-window.addEventListener('appinstalled', () => {
-    console.log('[PWA] App installed successfully!');
-    deferredInstallPrompt = null;
-    const b = document.getElementById('pwa-install-banner');
-    if (b) b.remove();
-});
 </script>
 </body>
 </html>
