@@ -1,4 +1,4 @@
-const CACHE_NAME = 'case-simulator-v1';
+const CACHE_NAME = 'case-simulator-v2';
 
 // All files to cache for offline play
 const ASSETS_TO_CACHE = [
