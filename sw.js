@@ -36,44 +36,28 @@ self.addEventListener('activate', event => {
   );
 });
 
-// ── Fetch: cache-first strategy ────────────────────────────
+// ── Fetch: network-first strategy ──────────────────────────
 self.addEventListener('fetch', event => {
   // Only handle GET requests
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    caches.match(event.request).then(cachedResponse => {
-      if (cachedResponse) {
-        // Serve from cache; update cache in background (stale-while-revalidate)
-        const fetchPromise = fetch(event.request)
-          .then(networkResponse => {
-            if (networkResponse && networkResponse.status === 200) {
-              const responseClone = networkResponse.clone();
-              caches.open(CACHE_NAME).then(cache => cache.put(event.request, responseClone));
-            }
-            return networkResponse;
-          })
-          .catch(() => { /* offline: silently ignore */ });
-
-        return cachedResponse;
-      }
-
-      // Not in cache — fetch from network and cache it
-      return fetch(event.request)
-        .then(networkResponse => {
-          if (!networkResponse || networkResponse.status !== 200 || networkResponse.type === 'opaque') {
-            return networkResponse;
-          }
+    fetch(event.request)
+      .then(networkResponse => {
+        if (networkResponse && networkResponse.status === 200 && networkResponse.type !== 'opaque') {
           const responseClone = networkResponse.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, responseClone));
-          return networkResponse;
-        })
-        .catch(() => {
-          // Offline fallback: return main page for navigation requests
+        }
+        return networkResponse;
+      })
+      .catch(() => {
+        // Offline fallback: serve cached response or main page
+        return caches.match(event.request).then(cached => {
+          if (cached) return cached;
           if (event.request.mode === 'navigate') {
             return caches.match('./index.html');
           }
         });
-    })
+      })
   );
 });
