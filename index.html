@@ -385,6 +385,84 @@
         .Exotic { background: var(--g-Exotic); border-color: var(--Exotic); box-shadow: 0 0 50px rgba(0,255,162,0.9); color: var(--Exotic); text-shadow: 0 0 20px var(--Exotic); }
         .Divine { background: var(--g-Divine); border-color: var(--Divine); box-shadow: 0 0 60px rgba(255,234,0,1); color: var(--Divine); text-shadow: 0 0 25px var(--Divine); }
         .Zenith { background: var(--g-Zenith); border-color: var(--Zenith); box-shadow: 0 0 80px rgba(255,60,0,1); color: var(--Zenith); text-shadow: 0 0 30px var(--Zenith); }
+
+        /* --- WHEEL OF FORTUNE --- */
+        #wheel-card {
+            margin: 0 0 28px; padding: 22px; border: 2px solid rgba(0,242,255,.35);
+            border-radius: 24px; background: radial-gradient(circle at 50% 20%, rgba(0,242,255,.13), rgba(255,255,255,.025) 65%);
+            text-align: center; cursor: pointer; box-shadow: 0 0 25px rgba(0,242,255,.12); transition: .25s;
+        }
+        #wheel-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+        #wheel-card-icon { font-size: 64px; display:block; }
+        #wheel-card-title { color:var(--accent); font:900 23px 'Exo 2',sans-serif; letter-spacing:2px; margin-top:8px; }
+        #wheel-screen {
+            position:fixed; inset:0; z-index:3000; display:none; overflow:auto;
+            flex-direction:column; align-items:center; justify-content:flex-start;
+            padding:18px 16px 35px; background:radial-gradient(ellipse at 50% 35%, #1a2944 0%, #090d19 48%, #030407 100%);
+        }
+        #wheel-topline { width:min(100%,650px); display:flex; align-items:center; justify-content:space-between; gap:12px; }
+        #wheel-back {
+            border:1px solid rgba(255,255,255,.25); border-radius:12px; background:rgba(255,255,255,.08); color:#fff;
+            font:700 18px 'Rajdhani',sans-serif; padding:10px 16px; cursor:pointer; box-shadow:0 5px 18px #0005;
+        }
+        #wheel-balance-display {
+            padding:9px 15px; border:1px solid rgba(255,215,0,.4); border-radius:12px;
+            background:linear-gradient(135deg,rgba(255,215,0,.14),rgba(0,0,0,.45)); color:#ffd700;
+            font:900 clamp(18px,4vw,25px) 'Exo 2',sans-serif; text-shadow:0 0 12px #ffd70066; white-space:nowrap;
+        }
+        #wheel-heading { margin:20px 0 12px; color:var(--accent); font:900 clamp(25px,5vw,38px) 'Exo 2',sans-serif; letter-spacing:2px; text-align:center; text-shadow:0 0 20px #00d9ff55; }
+        #wheel-subtitle { margin:0 0 22px; color:rgba(255,255,255,.58); font-size:15px; letter-spacing:1.5px; text-align:center; }
+        #wheel-stage { width:min(88vw,490px); aspect-ratio:1; position:relative; margin:0 auto 24px; filter:drop-shadow(0 18px 28px rgba(0,0,0,.55)); }
+        #wheel-frame {
+            position:absolute; inset:0; border-radius:50%; padding:10px;
+            background:linear-gradient(145deg,#fff1b7 0%,#a97828 13%,#fff0b0 25%,#4c3515 44%,#e9c36b 62%,#77501c 80%,#fff0b0 100%);
+            box-shadow:0 0 0 2px #f7d98b,0 0 0 7px #171d2b,0 0 0 10px #9d742e,0 0 35px #00d9ff30,inset 0 0 15px #fff8;
+        }
+        #prize-wheel {
+            width:100%; height:100%; display:block; border-radius:50%; overflow:visible;
+            filter:drop-shadow(0 2px 3px rgba(0,0,0,.35)); transform:rotate(0deg);
+            transition:transform 5.4s cubic-bezier(.08,.72,.08,1); will-change:transform;
+        }
+        #wheel-pointer {
+            position:absolute; z-index:5; top:-8px; left:50%; transform:translateX(-50%);
+            width:34px; height:48px; background:linear-gradient(90deg,#7b1d1d,#ff7770 45%,#8d1616);
+            clip-path:polygon(0 0,100% 0,50% 100%); filter:drop-shadow(0 4px 5px #000); 
+        }
+        #wheel-pointer::after { content:''; position:absolute; inset:0 8px 13px; background:linear-gradient(90deg,#fff2c0,#fff 50%,#d7b76b); clip-path:polygon(0 0,100% 0,50% 100%); }
+        #wheel-hub {
+            position:absolute; z-index:4; width:21%; aspect-ratio:1; border-radius:50%; left:50%; top:50%; transform:translate(-50%,-50%);
+            background:radial-gradient(circle at 35% 28%,#fff 0%,#f8e6a9 15%,#bd8a32 42%,#39270d 70%,#090b12 100%);
+            border:6px solid #252b3b; box-shadow:0 0 0 3px #e8c66f,0 0 22px #000,inset 0 0 12px #fff8;
+        }
+        #wheel-hub::after { content:'★'; position:absolute; inset:0; display:grid; place-items:center; color:#fff4c4; font-size:clamp(19px,5vw,31px); text-shadow:0 2px 5px #553500; }
+        #wheel-controls { display:flex; align-items:center; justify-content:center; gap:10px; width:min(100%,480px); }
+        .wheel-step {
+            border:1px solid rgba(255,255,255,.25); border-radius:13px; background:linear-gradient(145deg,#26354f,#101827);
+            color:#fff; font:900 27px 'Rajdhani',sans-serif; width:56px; height:58px; cursor:pointer;
+            box-shadow:0 5px 14px #0005,inset 0 1px #ffffff20; transition:.15s;
+        }
+        .wheel-step:hover { border-color:var(--accent); transform:translateY(-2px); }
+        #wheel-bet {
+            flex:1; min-width:0; text-align:center; border:1px solid rgba(0,242,255,.5); border-radius:13px;
+            background:linear-gradient(135deg,rgba(0,242,255,.11),rgba(0,0,0,.65)); padding:8px 4px;
+            color:#ffd700; font:900 clamp(20px,5vw,29px) 'Exo 2',sans-serif; box-shadow:inset 0 0 18px #00d9ff12;
+        }
+        #wheel-bet small { display:block; color:#fff; font:700 12px 'Rajdhani',sans-serif; letter-spacing:2px; margin-top:3px; }
+        #wheel-spin {
+            display:block; width:min(100%,480px); margin:13px auto 0; padding:15px;
+            border:1px solid #b8fff0; border-radius:13px; color:#03151a; background:linear-gradient(100deg,#00c3ff,#00ffa2 55%,#c6ff6a);
+            font:900 23px 'Exo 2',sans-serif; letter-spacing:2px; cursor:pointer;
+            box-shadow:0 8px 24px #00d9ff35,inset 0 1px #ffffffa8; transition:.2s;
+        }
+        #wheel-spin:hover:not(:disabled) { transform:translateY(-2px); filter:brightness(1.08); }
+        #wheel-spin:disabled,.wheel-step:disabled { opacity:.4; cursor:not-allowed; }
+        #wheel-result { min-height:34px; margin-top:17px; text-align:center; font:900 clamp(17px,4vw,22px) 'Exo 2',sans-serif; letter-spacing:1px; }
+        #gem-fly-layer { position:fixed; inset:0; z-index:5000; pointer-events:none; overflow:hidden; }
+        .flying-gem { position:fixed; left:0; top:0; font-size:22px; line-height:1; filter:drop-shadow(0 0 8px #00eaff); will-change:transform,opacity; }
+        #balance-display.balance-pulse,#wheel-balance-display.balance-pulse { animation:balancePulse .35s ease-in-out 3; }
+        @keyframes balancePulse { 50% { transform:scale(1.08); filter:brightness(1.5); } }
+        @media (max-width:480px) { #wheel-screen { padding-left:12px; padding-right:12px; } #wheel-stage { width:min(91vw,430px); } }
+
     </style>
 </head>
 <body>
@@ -396,6 +474,11 @@
     </div>
 
     <div class="container">
+        <div id="wheel-card" onclick="openWheel()">
+            <span id="wheel-card-icon">🎡</span>
+            <div id="wheel-card-title">WHEEL OF FORTUNE</div>
+            <div style="color:rgba(255,255,255,.65);font-size:15px;margin-top:5px;">Choose your bet and spin for gems</div>
+        </div>
         <div class="section-header">
             <h2 class="section-title">Case Market</h2>
             <div id="mining-controls">
@@ -425,6 +508,28 @@
         </div>
     </div>
 </div>
+
+<div id="wheel-screen">
+    <div id="wheel-topline">
+        <button id="wheel-back" onclick="closeWheel()">← BACK</button>
+        <div id="wheel-balance-display">💎 1,000</div>
+    </div>
+    <div id="wheel-heading">WHEEL OF FORTUNE</div>
+    <div id="wheel-subtitle">TEST YOUR LUCK • WIN UP TO 3× YOUR BET • WATCH OUT FOR RESET</div>
+    <div id="wheel-stage">
+        <div id="wheel-frame"><svg id="prize-wheel" viewBox="0 0 500 500" role="img" aria-label="Eight-segment prize wheel"></svg></div>
+        <div id="wheel-pointer"></div>
+        <div id="wheel-hub"></div>
+    </div>
+    <div id="wheel-controls">
+        <button class="wheel-step" onclick="changeWheelBet(-1)" aria-label="Decrease bet">−</button>
+        <div id="wheel-bet">100<small>GEMS PER SPIN</small></div>
+        <button class="wheel-step" onclick="changeWheelBet(1)" aria-label="Increase bet">+</button>
+    </div>
+    <button id="wheel-spin" onclick="spinWheel()">SPIN</button>
+    <div id="wheel-result"></div>
+</div>
+<div id="gem-fly-layer" aria-hidden="true"></div>
 
 <div id="opening-screen">
     <div id="opening-box">📦</div>
@@ -514,6 +619,8 @@ function weightedDrop(dropNames) {
 // STATE
 // -------------------------------------------------------
 let money        = 1000;
+let displayedBalanceValue = 1000;
+let balanceAnimationFrame = null;
 let inv          = [];
 let pending      = null;
 let minePower    = 10;
@@ -540,8 +647,10 @@ function init() {
         shop.appendChild(card);
     });
     load();
+    displayedBalanceValue = money;
     update();
     renderCollectionBook();
+    buildPrizeWheel();
     startAutoMinerTick();
 }
 
@@ -665,7 +774,7 @@ function runSpinner() {
     const offset = (winIdx * itemW) - (viewW / 2) + (itemW / 2);
 
     setTimeout(() => {
-        rail.style.transition = "transform 6s cubic-bezier(0.05, 0, 0.05, 1)";
+        rail.style.transition = "transform 3s cubic-bezier(0.05, 0, 0.05, 1)";
         const microShift = (Math.random() * 80) - 40;
         rail.style.transform = `translateX(-${offset + microShift}px)`;
     }, 50);
@@ -675,7 +784,7 @@ function runSpinner() {
         const txt = document.getElementById("reward-name");
         txt.textContent = pending.name;
         txt.className   = pending.r;
-    }, 6600);
+    }, 3200);
 }
 
 function collect() {
@@ -712,11 +821,10 @@ function sell(id) {
         if (!confirmed) return;
     }
 
-    money += Math.floor(item.p * 0.75);
+    const saleValue = Math.floor(item.p * 0.75);
     inv.splice(i, 1);
-    update();
+    creditGems(saleValue, document.getElementById("inventory-grid"));
     renderInv();
-    save();
 }
 
 // -------------------------------------------------------
@@ -728,12 +836,9 @@ function sellAllTrash() {
     if (toSell.length === 0) return alert("No Common or Rare items in inventory!");
 
     const total = toSell.reduce((sum, item) => sum + Math.floor(item.p * 0.75), 0);
-    money += total;
     inv = inv.filter(item => !trashRarities.has(item.r));
-
-    update();
+    creditGems(total, document.getElementById("sell-trash-btn"));
     renderInv();
-    save();
 
     // Quick visual feedback
     const btn = document.getElementById("sell-trash-btn");
@@ -787,7 +892,10 @@ function renderCollectionBook() {
 // UI HELPERS
 // -------------------------------------------------------
 function update() {
-    document.getElementById("balance-display").textContent = "💎 " + money.toLocaleString();
+    if (balanceAnimationFrame === null) {
+        displayedBalanceValue = money;
+        renderBalanceDisplays(money);
+    }
     document.getElementById("mine-power").textContent = minePower.toLocaleString();
     document.getElementById("upgrade-cost-display").textContent = upgradeCost.toLocaleString();
 
@@ -858,6 +966,206 @@ function load() {
             save();
         }
     }
+}
+
+
+// -------------------------------------------------------
+// WHEEL OF FORTUNE
+// -------------------------------------------------------
+const WHEEL_BETS = [100,250,500,1000,5000,10000,25000,50000,100000,250000,500000];
+let wheelBetIndex = 0;
+let wheelBusy = false;
+let wheelRotation = 0;
+const WHEEL_OUTCOMES = [
+    {label:"1x", multiplier:1},
+    {label:"2x", multiplier:2},
+    {label:"3x", multiplier:3},
+    {label:"RESET", multiplier:0, reset:true},
+    {label:"1/2x", multiplier:0.5},
+    {label:"1/3x", multiplier:1/3},
+    {label:"1x", multiplier:1},
+    {label:"✕", multiplier:0}
+];
+const WHEEL_COLORS = ["#1769c2","#138a68","#7443b5","#bd811c","#1769c2","#a83c59","#138a68","#a92532"];
+
+function wheelPoint(cx, cy, radius, degrees) {
+    const angle = (degrees - 90) * Math.PI / 180;
+    return {x:cx + radius * Math.cos(angle), y:cy + radius * Math.sin(angle)};
+}
+function buildPrizeWheel() {
+    const svg = document.getElementById("prize-wheel");
+    if (!svg || svg.dataset.built === "true") return;
+    const ns = "http://www.w3.org/2000/svg";
+    const add = (tag, attrs, parent=svg) => {
+        const el = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([key,value]) => el.setAttribute(key, value));
+        parent.appendChild(el); return el;
+    };
+    // Metallic inner rim and 64 evenly spaced decorative studs.
+    add("circle", {cx:250,cy:250,r:232,fill:"#101827",stroke:"#f2d48a","stroke-width":3});
+    add("circle", {cx:250,cy:250,r:224,fill:"none",stroke:"#ffffff","stroke-opacity":.38,"stroke-width":2});
+    for (let i=0;i<64;i++) {
+        const pt=wheelPoint(250,250,228,i*360/64);
+        add("circle", {cx:pt.x,cy:pt.y,r:2.7,fill:i%2?"#f8e5a5":"#9b702a",stroke:"#33250e","stroke-width":.8});
+    }
+    WHEEL_OUTCOMES.forEach((outcome,i) => {
+        const start=i*45, end=start+45;
+        const a=wheelPoint(250,250,218,start), b=wheelPoint(250,250,218,end);
+        const path=`M 250 250 L ${a.x} ${a.y} A 218 218 0 0 1 ${b.x} ${b.y} Z`;
+        add("path", {d:path,fill:WHEEL_COLORS[i],stroke:"#f5d98e","stroke-width":2.5});
+        const mid=start+22.5, labelPt=wheelPoint(250,250,151,mid);
+        const text=add("text", {x:labelPt.x,y:labelPt.y,"text-anchor":"middle","dominant-baseline":"middle",fill:"#fff", "font-family":"Rajdhani, sans-serif","font-size":outcome.label==="✕"?46:35,"font-weight":900,"paint-order":"stroke","stroke":"#10131c","stroke-width":5,"stroke-linejoin":"round"});
+        text.textContent=outcome.label;
+        const small=add("text", {x:labelPt.x,y:labelPt.y+24,"text-anchor":"middle","dominant-baseline":"middle",fill:"#fff4d1","font-family":"Rajdhani, sans-serif","font-size":11,"font-weight":700,"letter-spacing":1.2,"paint-order":"stroke","stroke":"#111827","stroke-width":2});
+        small.textContent=outcome.reset?"BACK TO 100":(outcome.multiplier===0?"NO PRIZE":(outcome.multiplier===1?"SAME BET":`${outcome.multiplier}× PAYOUT`));
+    });
+    add("circle", {cx:250,cy:250,r:218,fill:"none",stroke:"#fff1c4","stroke-width":4});
+    add("circle", {cx:250,cy:250,r:38,fill:"none",stroke:"#fff1c4","stroke-width":2,"stroke-opacity":.8});
+    svg.dataset.built="true";
+}
+function currentWheelBet() {
+    if (wheelBetIndex < WHEEL_BETS.length) return WHEEL_BETS[wheelBetIndex];
+    return Math.round(WHEEL_BETS[WHEEL_BETS.length - 1] * Math.pow(2, wheelBetIndex - WHEEL_BETS.length + 1));
+}
+function updateWheelBet() {
+    document.getElementById("wheel-bet").innerHTML = currentWheelBet().toLocaleString() + "<small>GEMS PER SPIN</small>";
+}
+function changeWheelBet(direction) {
+    if (wheelBusy) return;
+    wheelBetIndex = Math.max(0, wheelBetIndex + direction);
+    updateWheelBet();
+}
+function openWheel() {
+    buildPrizeWheel();
+    document.getElementById("wheel-screen").style.display = "flex";
+    document.getElementById("wheel-result").textContent = "";
+    updateWheelBet();
+    renderBalanceDisplays(displayedBalanceValue);
+}
+function closeWheel() {
+    if (wheelBusy) return;
+    document.getElementById("wheel-screen").style.display = "none";
+}
+function spinWheel() {
+    if (wheelBusy) return;
+    const bet = currentWheelBet();
+    if (money < bet) {
+        const result=document.getElementById("wheel-result");
+        result.textContent = "NOT ENOUGH GEMS!";
+        result.style.color = "#ff5964";
+        return;
+    }
+    wheelBusy = true;
+    money -= bet;
+    update();
+    save();
+
+    const outcomeIndex = Math.floor(Math.random() * WHEEL_OUTCOMES.length);
+    const outcome = WHEEL_OUTCOMES[outcomeIndex];
+    const segmentCenter = outcomeIndex * 45 + 22.5;
+    const desired = (360 - segmentCenter) % 360;
+    const currentMod = ((wheelRotation % 360) + 360) % 360;
+    const extra = (desired - currentMod + 360) % 360;
+    wheelRotation += 360 * 7 + extra;
+
+    const wheel = document.getElementById("prize-wheel");
+    wheel.style.transform = `rotate(${wheelRotation}deg)`;
+    const spinButton = document.getElementById("wheel-spin");
+    spinButton.disabled = true;
+    document.querySelectorAll(".wheel-step").forEach(button => button.disabled = true);
+    document.getElementById("wheel-result").textContent = "SPINNING...";
+    document.getElementById("wheel-result").style.color = "#fff";
+
+    setTimeout(() => {
+        const reward = Math.floor(bet * outcome.multiplier);
+        const result = document.getElementById("wheel-result");
+        if (outcome.reset) {
+            // Extreme outcome: wipe the balance and leave the player with the starter amount.
+            money = 100;
+            update();
+            save();
+            result.textContent = "TOTAL RESET! BALANCE: 100 GEMS";
+            result.style.color = "#ff5964";
+        } else if (outcome.multiplier === 0) {
+            result.textContent = "BET LOST! ✕";
+            result.style.color = "#ff5964";
+        } else {
+            if (reward > 0) creditGems(reward, document.getElementById("wheel-stage"));
+            result.textContent = `YOU WON ${reward.toLocaleString()} GEMS!`;
+            result.style.color = "#00ffa2";
+        }
+        spinButton.disabled = false;
+        document.querySelectorAll(".wheel-step").forEach(button => button.disabled = false);
+        wheelBusy = false;
+    }, 5600);
+}
+
+// Keep both balance counters identical and animate incoming gems for 1.5 seconds.
+function renderBalanceDisplays(value) {
+    const formatted = "💎 " + Math.max(0, Math.floor(value)).toLocaleString();
+    const main = document.getElementById("balance-display");
+    const wheel = document.getElementById("wheel-balance-display");
+    if (main) main.textContent = formatted;
+    if (wheel) wheel.textContent = formatted;
+}
+function creditGems(amount, sourceElement) {
+    if (!Number.isFinite(amount) || amount <= 0) return;
+    const previousDisplayedValue = displayedBalanceValue;
+    money += amount;
+    update();
+    displayedBalanceValue = previousDisplayedValue;
+    renderBalanceDisplays(previousDisplayedValue);
+    save();
+    animateGemTransfer(sourceElement);
+}
+function animateGemTransfer(sourceElement) {
+    if (balanceAnimationFrame !== null) cancelAnimationFrame(balanceAnimationFrame);
+    const layer = document.getElementById("gem-fly-layer");
+    const visibleTarget = document.getElementById("wheel-screen").style.display === "flex"
+        ? document.getElementById("wheel-balance-display") : document.getElementById("balance-display");
+    const targetRect = visibleTarget.getBoundingClientRect();
+    const sourceRect = sourceElement?.getBoundingClientRect?.();
+    const startX = sourceRect ? sourceRect.left + sourceRect.width/2 : window.innerWidth/2;
+    const startY = sourceRect ? sourceRect.top + sourceRect.height/2 : window.innerHeight/2;
+    const endX = targetRect.left + targetRect.width/2;
+    const endY = targetRect.top + targetRect.height/2;
+    const startValue = displayedBalanceValue;
+    const endValue = money;
+    const duration = 1500;
+    const started = performance.now();
+    layer.innerHTML = "";
+    const particles = Array.from({length:14}, (_,i) => {
+        const gem=document.createElement("span");
+        gem.className="flying-gem"; gem.textContent="💎";
+        gem.style.left=`${startX + (Math.random()-.5)*Math.min(90,sourceRect?.width||60)}px`;
+        gem.style.top=`${startY + (Math.random()-.5)*Math.min(70,sourceRect?.height||50)}px`;
+        layer.appendChild(gem);
+        const delay=(i%5)*55;
+        const dx=endX-startX+(Math.random()-.5)*18;
+        const dy=endY-startY+(Math.random()-.5)*18;
+        gem.animate([
+            {transform:"translate(0,0) scale(1.0) rotate(0deg)",opacity:1},
+            {transform:`translate(${dx*.55}px,${dy*.55-35}px) scale(.8) rotate(${120+i*17}deg)`,opacity:1,offset:.65},
+            {transform:`translate(${dx}px,${dy}px) scale(.22) rotate(${220+i*17}deg)`,opacity:.05}
+        ], {duration:duration-delay,easing:"cubic-bezier(.2,.65,.25,1)",delay,fill:"forwards"});
+    });
+    document.querySelectorAll("#balance-display,#wheel-balance-display").forEach(el=>el.classList.add("balance-pulse"));
+    function frame(now) {
+        const progress=Math.min(1,(now-started)/duration);
+        const eased=1-Math.pow(1-progress,3);
+        const liveTarget = money;
+        displayedBalanceValue=Math.round(startValue+(liveTarget-startValue)*eased);
+        renderBalanceDisplays(displayedBalanceValue);
+        if (progress<1) balanceAnimationFrame=requestAnimationFrame(frame);
+        else {
+            displayedBalanceValue=money;
+            renderBalanceDisplays(money);
+            balanceAnimationFrame=null;
+            document.querySelectorAll("#balance-display,#wheel-balance-display").forEach(el=>el.classList.remove("balance-pulse"));
+            setTimeout(()=>{ layer.innerHTML=""; },100);
+        }
+    }
+    balanceAnimationFrame=requestAnimationFrame(frame);
 }
 
 window.onload = init;
